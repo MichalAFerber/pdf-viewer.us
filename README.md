@@ -48,16 +48,16 @@ your browser.
 - 📱 **Mobile-first** & responsive, with safe-area support for notched phones.
 - 🔒 **Safe by default** — your files are parsed and rendered entirely in the
   browser and never leave your device.
-- 🪶 **One file, no build** — `index.html` is self-contained and the viewer
+- 🪶 **No build** — `index.html` and `app.js` are self-contained, and the viewer
   works offline, even straight from `file://`.
 - 📊 **Privacy-friendly analytics** — the hosted site uses a self-hosted,
   cookieless [Plausible](https://plausible.io/) instance (see [Privacy](#privacy)).
 
 ## Quick start
 
-**Just open it.** Download [`index.html`](index.html), double-click it, and
-you're done — it runs locally with no server, no build, and no internet
-connection.
+**Just open it.** Download this repository (**Code → Download ZIP**), unzip it, and
+double-click `index.html` — no server, no build, no internet needed. Keep `app.js`
+beside `index.html`; the page needs both.
 
 Prefer a local server?
 
@@ -89,7 +89,8 @@ tab — Cloudflare creates the DNS record and provisions SSL for you.
 
 ## How it works
 
-Everything is in [`index.html`](index.html):
+Everything is in [`index.html`](index.html) (the page and its libraries) and
+[`app.js`](app.js) (the app logic):
 
 - Your HTML/CSS/UI and the app logic — no build step, no tooling.
 - [**PDF.js**](https://github.com/mozilla/pdf.js) `v3.11.174` (Apache-2.0)
@@ -110,7 +111,7 @@ The only external request is the analytics script on the hosted site (see
 
 > **Note:** because it bundles the full PDF.js engine, `index.html` is larger
 > than a plain-text viewer (~1.4 MB). That's the price of rendering real PDFs
-> with zero network dependencies — and it's still a single file with no build.
+> with zero network dependencies — and there's still no build.
 
 ## Limitations
 
