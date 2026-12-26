@@ -5,6 +5,7 @@ import { chromium } from "playwright";
 import http from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT) || 8099;
@@ -141,6 +142,22 @@ check("?name=: quotes and ampersands survive verbatim as text", await p5.evaluat
   return sub.textContent.includes(name);
 }, QUOTE_NAME));
 await p5.context().close();
+
+// -- opened from disk, as the README says: every script must load from index.html's
+// own folder, not from the site's root
+const pDisk = await browser.newContext().then((c) => c.newPage());
+hook(pDisk);
+await pDisk.goto(pathToFileURL(join(ROOT, "index.html")).href, { waitUntil: "load", timeout: 30000 });
+await pDisk.setInputFiles("#fileInput", FIXTURE_PDF);
+check("opened from disk: a chosen file is shown", await pDisk.waitForFunction(() => {
+  const c = document.querySelector("canvas.page-canvas");
+  if (!document.body.classList.contains("viewing") || !c || !c.width) return false;
+  // the page draws black text on white, so a painted canvas has a dark pixel
+  const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+  for (let i = 0; i < d.length; i += 4) if (d[i] < 128) return true;
+  return false;
+}, null, { timeout: 10000 }).then(() => true, () => false));
+await pDisk.context().close();
 
 // -- fresh context with dark system scheme: must default dark
 const ctx2 = await browser.newContext({ colorScheme: "dark" });
