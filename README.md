@@ -106,7 +106,7 @@ Everything is in [`index.html`](index.html) (the page and its libraries) and
 
 The library is embedded inline (minified, with its license banner retained),
 so the viewer renders with **no network dependencies** and works fully offline.
-The only external request is the analytics script on the hosted site (see
+The only external requests are for analytics, on the hosted site (see
 [Privacy](#privacy)).
 
 > **Note:** because it bundles the full PDF.js engine, `index.html` is larger
@@ -129,8 +129,10 @@ never uploaded anywhere, and your content is never sent to any server.
 
 The hosted site at **pdf-viewer.us** uses a self-hosted
 [Plausible](https://plausible.io/) instance for **privacy-friendly, cookieless**
-page analytics: aggregate visit counts only — no personal data, no cross-site
-tracking, no advertising. Plausible automatically ignores `localhost` and
+page analytics — no personal data, no cross-site tracking, no advertising. It
+counts the page, the site you came from, how long you read, and how far you
+scrolled. It never gets your file's name, anything in the file, or the links you
+click. Plausible automatically ignores `localhost` and
 `file://`, so a downloaded local copy reports nothing.
 
 The only thing stored on your device is your chosen background color (a cookie,
