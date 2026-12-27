@@ -11,7 +11,7 @@
     var ref = new URL(document.referrer);
     // not .origin: that is "null" for an Android app, which has a name but no site
     if (ref.host !== location.host) from = ref.protocol + "//" + ref.host;
-  } catch (e) {}   // no referrer
+  } catch (e) { /* no referrer */ }
   // Plausible's script takes an address but no referrer; it reads this property. If this
   // line throws, nothing is counted.
   Object.defineProperty(document, "referrer", { value: from });
