@@ -1,7 +1,8 @@
-// The only thing this site counts: one page view, with the page's address and the site
-// the visitor came from. The address is cut at "?", because ?name= holds the name of the
-// visitor's file. The referrer is cut to the other site's name, because its full address
-// can be private too. Clicks are never sent.
+// Counts one page view: the page's address and the site the visitor came from. When the
+// visitor leaves, Plausible adds how long and how far they read. Clicks are never sent.
+//
+// The address is cut at "?", because ?name= holds the name of the visitor's file. The
+// referrer is cut to the other site's name, because its full address can be private too.
 //
 // This file is the same in every *-viewer.us repo; change them together.
 (function () {
