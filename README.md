@@ -9,9 +9,10 @@ your browser.
 
 ![Single file](https://img.shields.io/badge/build-single%20HTML%20file-success) ![No build step](https://img.shields.io/badge/build%20step-none-success) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-> Part of the **[File Viewer](https://file-viewer.us/) family** — HTML, Markdown,
-> ePUB, PDF, and Data each have their own dedicated viewer. Use the **☰ menu**
-> in the header to jump between them.
+> Part of the **[File Viewer](https://file-viewer.us/) family** — APK, Audio,
+> Cert, Data, DOCX, EML, ePUB, EXE, HTML, Image, Log, Markdown, PDF, PPTX, PUB,
+> Sheets, and Video each have their own dedicated viewer. Use the **☰ menu** in
+> the header to jump between them.
 
 ## Features
 
